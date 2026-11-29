@@ -93,6 +93,7 @@ Every problem folder has the same structure:
 | 076 | [One storage node died and some keys were gone for good, although every key was "stored three times"](problems/076-adjacent-vnodes-put-all-replicas-on-one-machine) |
 | 077 | [After going active-active across two regions, about half of all new orders disappeared from one region or the other](problems/077-active-active-auto-increment-ids-collide-orders-dropped) |
 | 078 | [Password-reset emails sent at night arrived the next morning, and some never arrived at all](problems/078-size-only-batching-strands-messages-at-low-traffic) |
+| 079 | [Customers charged up to four times for one order after the payment API scaled from 1 node to 4](problems/079-node-local-idempotency-cache-retries-on-other-node-double-charge) |
 <!-- INDEX:END -->
 
 ## Run the tests
