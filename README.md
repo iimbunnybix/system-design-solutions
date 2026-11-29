@@ -94,6 +94,7 @@ Every problem folder has the same structure:
 | 077 | [After going active-active across two regions, about half of all new orders disappeared from one region or the other](problems/077-active-active-auto-increment-ids-collide-orders-dropped) |
 | 078 | [Password-reset emails sent at night arrived the next morning, and some never arrived at all](problems/078-size-only-batching-strands-messages-at-low-traffic) |
 | 079 | [Customers charged up to four times for one order after the payment API scaled from 1 node to 4](problems/079-node-local-idempotency-cache-retries-on-other-node-double-charge) |
+| 080 | [Login got slower every time the user database was re-sharded: each lookup by email queried all 64 shards](problems/080-lookup-by-non-shard-key-fans-out-to-every-shard) |
 <!-- INDEX:END -->
 
 ## Run the tests
