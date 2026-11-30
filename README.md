@@ -96,6 +96,7 @@ Every problem folder has the same structure:
 | 079 | [Customers charged up to four times for one order after the payment API scaled from 1 node to 4](problems/079-node-local-idempotency-cache-retries-on-other-node-double-charge) |
 | 080 | [Login got slower every time the user database was re-sharded: each lookup by email queried all 64 shards](problems/080-lookup-by-non-shard-key-fans-out-to-every-shard) |
 | 081 | [Orders shipped twice after broker hiccups, although the shipping consumer deduplicates by message id](problems/081-producer-retry-mints-new-message-id-dedup-misses-duplicates) |
+| 082 | [One region went down and took the other two with it within minutes](problems/082-region-failover-sends-everything-to-nearest-region-cascade) |
 <!-- INDEX:END -->
 
 ## Run the tests
