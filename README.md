@@ -97,6 +97,7 @@ Every problem folder has the same structure:
 | 080 | [Login got slower every time the user database was re-sharded: each lookup by email queried all 64 shards](problems/080-lookup-by-non-shard-key-fans-out-to-every-shard) |
 | 081 | [Orders shipped twice after broker hiccups, although the shipping consumer deduplicates by message id](problems/081-producer-retry-mints-new-message-id-dedup-misses-duplicates) |
 | 082 | [One region went down and took the other two with it within minutes](problems/082-region-failover-sends-everything-to-nearest-region-cascade) |
+| 083 | [Customers were billed twice after a GC pause let two workers run the nightly invoice job](problems/083-lock-released-by-wrong-worker-double-billing) |
 <!-- INDEX:END -->
 
 ## Run the tests
