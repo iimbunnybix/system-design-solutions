@@ -98,6 +98,7 @@ Every problem folder has the same structure:
 | 081 | [Orders shipped twice after broker hiccups, although the shipping consumer deduplicates by message id](problems/081-producer-retry-mints-new-message-id-dedup-misses-duplicates) |
 | 082 | [One region went down and took the other two with it within minutes](problems/082-region-failover-sends-everything-to-nearest-region-cascade) |
 | 083 | [Customers were billed twice after a GC pause let two workers run the nightly invoice job](problems/083-lock-released-by-wrong-worker-double-billing) |
+| 084 | [We doubled the WebSocket gateways mid-event, but the 4 new servers sat idle while the old 4 stayed at 95% CPU](problems/084-websocket-scale-out-new-servers-stay-idle) |
 <!-- INDEX:END -->
 
 ## Run the tests
