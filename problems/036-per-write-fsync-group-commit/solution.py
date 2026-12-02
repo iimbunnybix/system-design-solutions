@@ -17,6 +17,7 @@ import math
 from dataclasses import dataclass, field
 
 FSYNC_US = 2_000            # one fsync on the volume takes 2 ms
+MICROS_PER_SECOND = 1_000_000
 DEFAULT_MAX_BATCH = 256     # cap a batch so one fsync's payload stays bounded
 
 
@@ -85,7 +86,12 @@ class SimulationResult:
     last_ack_us: int = 0
 
     def percentile_us(self, percent: float) -> int:
-        """Nearest-rank percentile of acknowledgement latency."""
+        """Nearest-rank percentile of acknowledgement latency (0 when nothing was written)."""
+        if not 0 < percent <= 100:
+            raise ValueError("percent must be in (0, 100]")
+        # An empty run has no latency to report; 0 keeps dashboards from crashing.
+        if not self.ack_latency_us:
+            return 0
         ordered = sorted(self.ack_latency_us)
         rank = max(1, math.ceil(percent / 100 * len(ordered)))
         return ordered[rank - 1]
@@ -139,5 +145,9 @@ def simulate(log: NaiveLog, arrivals_us: list[int], fsync_us: int = FSYNC_US) ->
 
 def steady_arrivals(writes_per_second: int, duration_seconds: int) -> list[int]:
     """Evenly spaced arrival times in microseconds (deterministic load)."""
-    gap_us = 1_000_000 // writes_per_second
-    return [index * gap_us for index in range(writes_per_second * duration_seconds)]
+    if writes_per_second <= 0 or duration_seconds <= 0:
+        raise ValueError("writes_per_second and duration_seconds must be positive")
+    # Multiply before dividing so rates above 1M/s still spread out instead
+    # of collapsing to t=0 through a zero integer gap.
+    total_writes = writes_per_second * duration_seconds
+    return [index * MICROS_PER_SECOND // writes_per_second for index in range(total_writes)]

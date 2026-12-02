@@ -99,5 +99,30 @@ class FixArrivalValidation(unittest.TestCase):
         self.assertEqual(result.ack_latency_us, [2_000, 2_000, 2_000])
 
 
+class FixInputEdgeCases(unittest.TestCase):
+    def test_percentile_of_empty_run_is_zero(self):
+        result = simulate(GroupCommitLog(FakeDisk()), [])
+        self.assertEqual(result.percentile_us(50), 0)
+
+    def test_percentile_outside_range_is_rejected(self):
+        result = simulate(GroupCommitLog(FakeDisk()), [0])
+        with self.assertRaises(ValueError):
+            result.percentile_us(0)
+        with self.assertRaises(ValueError):
+            result.percentile_us(101)
+
+    def test_zero_rate_is_rejected(self):
+        with self.assertRaises(ValueError):
+            steady_arrivals(0, 1)
+
+    def test_negative_duration_is_rejected(self):
+        with self.assertRaises(ValueError):
+            steady_arrivals(1_000, -1)
+
+    def test_rates_above_one_million_stay_evenly_spread(self):
+        self.assertEqual(steady_arrivals(2_000_000, 1)[:4], [0, 0, 1, 1])
+        self.assertEqual(steady_arrivals(2_000_000, 1)[-1], 999_999)
+
+
 if __name__ == "__main__":
     unittest.main()
