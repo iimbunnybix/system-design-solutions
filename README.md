@@ -100,6 +100,7 @@ Every problem folder has the same structure:
 | 083 | [Customers were billed twice after a GC pause let two workers run the nightly invoice job](problems/083-lock-released-by-wrong-worker-double-billing) |
 | 084 | [We doubled the WebSocket gateways mid-event, but the 4 new servers sat idle while the old 4 stayed at 95% CPU](problems/084-websocket-scale-out-new-servers-stay-idle) |
 | 085 | [One checkout host with a dying disk failed 1 in 10 orders for hours while every health check stayed green](problems/085-gray-failing-host-passes-health-checks-keeps-failing-requests) |
+| 086 | [A routine rolling kernel patch moved 48 TB across the storage network and doubled read latency for a day](problems/086-rolling-reboot-triggers-full-re-replication-storm) |
 <!-- INDEX:END -->
 
 ## Run the tests
