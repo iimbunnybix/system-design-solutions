@@ -85,5 +85,19 @@ class FixWithGroupCommit(unittest.TestCase):
         self.assertEqual(result.fsyncs, 0)
 
 
+class FixArrivalValidation(unittest.TestCase):
+    def test_unsorted_arrivals_are_rejected(self):
+        with self.assertRaises(ValueError):
+            simulate(GroupCommitLog(FakeDisk()), [0, 10_000, 5_000])
+
+    def test_negative_arrival_is_rejected(self):
+        with self.assertRaises(ValueError):
+            simulate(GroupCommitLog(FakeDisk()), [-1, 0])
+
+    def test_simultaneous_arrivals_are_allowed(self):
+        result = simulate(GroupCommitLog(FakeDisk()), [0, 0, 0])
+        self.assertEqual(result.ack_latency_us, [2_000, 2_000, 2_000])
+
+
 if __name__ == "__main__":
     unittest.main()

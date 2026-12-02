@@ -91,13 +91,30 @@ class SimulationResult:
         return ordered[rank - 1]
 
 
+def validate_arrivals(arrivals_us: list[int]) -> None:
+    """Reject negative or out-of-order arrival times.
+
+    The replay jumps the clock forward to the next arrival when the disk is
+    idle, so an earlier write listed later would be charged waiting time it
+    never had. Failing loudly beats reporting a silently wrong latency.
+    """
+    previous_us = 0
+    for index, arrival_us in enumerate(arrivals_us):
+        if arrival_us < previous_us:
+            raise ValueError(
+                f"arrivals_us must be sorted and non-negative (index {index}: {arrival_us})"
+            )
+        previous_us = arrival_us
+
+
 def simulate(log: NaiveLog, arrivals_us: list[int], fsync_us: int = FSYNC_US) -> SimulationResult:
-    """Replay writes arriving at ``arrivals_us`` (sorted) against one disk.
+    """Replay writes arriving at ``arrivals_us`` (sorted, non-negative) against one disk.
 
     The disk does one flush at a time. When it becomes free, the log flushes
     whatever has arrived by then; if nothing has, it waits for the next write
     (no artificial delay is added to build bigger batches).
     """
+    validate_arrivals(arrivals_us)
     result = SimulationResult()
     arrival_of: dict[str, int] = {}
     next_index = 0
