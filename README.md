@@ -101,6 +101,7 @@ Every problem folder has the same structure:
 | 084 | [We doubled the WebSocket gateways mid-event, but the 4 new servers sat idle while the old 4 stayed at 95% CPU](problems/084-websocket-scale-out-new-servers-stay-idle) |
 | 085 | [One checkout host with a dying disk failed 1 in 10 orders for hours while every health check stayed green](problems/085-gray-failing-host-passes-health-checks-keeps-failing-requests) |
 | 086 | [A routine rolling kernel patch moved 48 TB across the storage network and doubled read latency for a day](problems/086-rolling-reboot-triggers-full-re-replication-storm) |
+| 087 | [Gift cards that had already been delivered showed "paid, awaiting delivery" after the consumer was made multi-threaded](problems/087-consumer-thread-pool-reorders-events-orders-stuck-in-paid) |
 <!-- INDEX:END -->
 
 ## Run the tests
