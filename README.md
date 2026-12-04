@@ -104,6 +104,7 @@ Every problem folder has the same structure:
 | 087 | [Gift cards that had already been delivered showed "paid, awaiting delivery" after the consumer was made multi-threaded](problems/087-consumer-thread-pool-reorders-events-orders-stuck-in-paid) |
 | 088 | [Origin traffic jumped when the CDN added more edge locations, although nothing on the site had changed](problems/088-every-cdn-edge-misses-to-origin-without-shield-tier) |
 | 089 | [Search results stopped updating for every order after one checkout failed, and the indexer's memory kept climbing](problems/089-rolled-back-sequence-number-stalls-change-feed-forever) |
+| 090 | [One storage node was down for a few hours, and then two healthy nodes crashed with full disks and writes started failing](problems/090-unbounded-hinted-handoff-fills-disks-and-crashes-healthy-nodes) |
 <!-- INDEX:END -->
 
 ## Run the tests
