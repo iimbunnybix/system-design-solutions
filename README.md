@@ -103,6 +103,7 @@ Every problem folder has the same structure:
 | 086 | [A routine rolling kernel patch moved 48 TB across the storage network and doubled read latency for a day](problems/086-rolling-reboot-triggers-full-re-replication-storm) |
 | 087 | [Gift cards that had already been delivered showed "paid, awaiting delivery" after the consumer was made multi-threaded](problems/087-consumer-thread-pool-reorders-events-orders-stuck-in-paid) |
 | 088 | [Origin traffic jumped when the CDN added more edge locations, although nothing on the site had changed](problems/088-every-cdn-edge-misses-to-origin-without-shield-tier) |
+| 089 | [Search results stopped updating for every order after one checkout failed, and the indexer's memory kept climbing](problems/089-rolled-back-sequence-number-stalls-change-feed-forever) |
 <!-- INDEX:END -->
 
 ## Run the tests
