@@ -183,9 +183,15 @@ def resumable_upload(data: bytes, server: ResumableUploadServer, link: FlakyLink
             offset = new_offset
             consecutive_drops = 0
             continue
-        consecutive_drops += 1
-        if consecutive_drops >= MAX_CONSECUTIVE_DROPS:
-            return upload_id, UploadResult(False, attempts, link.bytes_sent)
         # A small status request; the bytes already stored are not resent.
-        offset = server.current_offset(upload_id)
+        server_offset = server.current_offset(upload_id)
+        if server_offset > offset:
+            # Only the reply was lost: the chunk was stored, so this request
+            # made progress and must not count towards giving up.
+            consecutive_drops = 0
+        else:
+            consecutive_drops += 1
+            if consecutive_drops >= MAX_CONSECUTIVE_DROPS:
+                return upload_id, UploadResult(False, attempts, link.bytes_sent)
+        offset = server_offset
     return upload_id, UploadResult(True, attempts, link.bytes_sent)

@@ -127,6 +127,21 @@ class FixWithResumableUpload(unittest.TestCase):
         _, result = resumable_upload(data, ResumableUploadServer(), link, chunk_size=CHUNK_SIZE)
         self.assertFalse(result.completed)
 
+    def test_lost_replies_alone_never_make_the_client_give_up(self):
+        data = make_file(10 * CHUNK_SIZE)
+        server = ResumableUploadServer()
+        link = ScriptedLink([Outcome.REPLY_LOST] * MAX_CONSECUTIVE_DROPS)
+        upload_id, result = resumable_upload(data, server, link, chunk_size=CHUNK_SIZE)
+        self.assertTrue(result.completed)
+        self.assertEqual(bytes(server.sessions[upload_id].received), data)
+
+    def test_drops_counter_resets_after_a_lost_reply_that_stored_a_chunk(self):
+        data = make_file(4 * CHUNK_SIZE)
+        almost_too_many = [Outcome.DROPPED] * (MAX_CONSECUTIVE_DROPS - 1)
+        link = ScriptedLink(almost_too_many + [Outcome.REPLY_LOST] + almost_too_many)
+        _, result = resumable_upload(data, ResumableUploadServer(), link, chunk_size=CHUNK_SIZE)
+        self.assertTrue(result.completed)
+
     def test_restarted_app_resumes_without_resending_stored_bytes(self):
         data = make_file(8 * CHUNK_SIZE)
         server = ResumableUploadServer()
