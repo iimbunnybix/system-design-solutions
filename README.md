@@ -105,6 +105,7 @@ Every problem folder has the same structure:
 | 088 | [Origin traffic jumped when the CDN added more edge locations, although nothing on the site had changed](problems/088-every-cdn-edge-misses-to-origin-without-shield-tier) |
 | 089 | [Search results stopped updating for every order after one checkout failed, and the indexer's memory kept climbing](problems/089-rolled-back-sequence-number-stalls-change-feed-forever) |
 | 090 | [One storage node was down for a few hours, and then two healthy nodes crashed with full disks and writes started failing](problems/090-unbounded-hinted-handoff-fills-disks-and-crashes-healthy-nodes) |
+| 091 | [Some storage servers carried 44 connections and timed out while others had only 17, though the plan assumed 30 each](problems/091-random-backend-subsets-overload-some-servers-while-others-idle) |
 <!-- INDEX:END -->
 
 ## Run the tests
