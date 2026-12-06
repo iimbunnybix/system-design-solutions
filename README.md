@@ -107,6 +107,7 @@ Every problem folder has the same structure:
 | 090 | [One storage node was down for a few hours, and then two healthy nodes crashed with full disks and writes started failing](problems/090-unbounded-hinted-handoff-fills-disks-and-crashes-healthy-nodes) |
 | 091 | [Some storage servers carried 44 connections and timed out while others had only 17, though the plan assumed 30 each](problems/091-random-backend-subsets-overload-some-servers-while-others-idle) |
 | 092 | [Every time the biggest customer ran its catalogue sync, pages for all the other customers got slow](problems/092-big-tenant-sync-evicts-every-small-tenant-from-shared-cache) |
+| 093 | [A rebuilt replica downloaded the leader's snapshot 30 times in an hour and never rejoined, leaving the cluster one failure away from losing writes](problems/093-log-truncated-during-snapshot-transfer-follower-never-catches-up) |
 <!-- INDEX:END -->
 
 ## Run the tests
