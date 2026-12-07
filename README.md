@@ -109,6 +109,7 @@ Every problem folder has the same structure:
 | 092 | [Every time the biggest customer ran its catalogue sync, pages for all the other customers got slow](problems/092-big-tenant-sync-evicts-every-small-tenant-from-shared-cache) |
 | 093 | [A rebuilt replica downloaded the leader's snapshot 30 times in an hour and never rejoined, leaving the cluster one failure away from losing writes](problems/093-log-truncated-during-snapshot-transfer-follower-never-catches-up) |
 | 094 | [A fourth coordination node was added "for redundancy", and the next zone outage stopped every write in the platform](problems/094-fourth-voter-in-second-zone-zone-outage-stops-all-writes) |
+| 095 | [After bigger cache nodes joined the cluster, the hit rate fell and the old nodes ran out of memory while the new ones sat mostly empty](problems/095-equal-vnodes-on-mixed-size-nodes-small-nodes-evict-hot-keys) |
 <!-- INDEX:END -->
 
 ## Run the tests
