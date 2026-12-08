@@ -112,6 +112,7 @@ Every problem folder has the same structure:
 | 095 | [After bigger cache nodes joined the cluster, the hit rate fell and the old nodes ran out of memory while the new ones sat mostly empty](problems/095-equal-vnodes-on-mixed-size-nodes-small-nodes-evict-hot-keys) |
 | 096 | [A write the cluster had acknowledged disappeared after two leader changes](problems/096-new-leader-commits-old-term-entry-acknowledged-write-overwritten) |
 | 097 | [Two customers were told they won the same giveaway, and replicas showed a different winner than the primary](problems/097-statement-replication-replicas-pick-different-giveaway-winners) |
+| 098 | [Adding one line to the top of a large file re-uploaded the entire file on every save](problems/098-one-byte-insert-reuploads-whole-file-fixed-size-chunks) |
 <!-- INDEX:END -->
 
 ## Run the tests
