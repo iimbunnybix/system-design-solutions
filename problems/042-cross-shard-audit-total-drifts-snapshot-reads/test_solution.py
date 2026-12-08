@@ -72,6 +72,24 @@ class ShardVersions(unittest.TestCase):
         self.assertEqual(ledger.shard_of("s0-a0").latest("s0-a0"), 0)
         self.assertEqual(ledger.shard_of("s1-a0").latest("s1-a0"), 2 * STARTING_BALANCE)
 
+    def test_negative_amount_is_rejected_and_nothing_is_written(self):
+        ledger = Ledger(seed=0)
+        with self.assertRaises(ValueError):
+            ledger.transfer("s0-a0", "s1-a0", -5000)
+        self.assertEqual(ledger.shard_of("s1-a0").latest("s1-a0"), STARTING_BALANCE)
+        self.assertEqual(ledger.shard_of("s0-a0").latest("s0-a0"), STARTING_BALANCE)
+
+    def test_zero_amount_is_rejected(self):
+        ledger = Ledger(seed=0)
+        with self.assertRaises(ValueError):
+            ledger.transfer("s0-a0", "s1-a0", 0)
+
+    def test_transfer_to_the_same_account_is_rejected_without_losing_money(self):
+        ledger = Ledger(seed=0)
+        with self.assertRaises(ValueError):
+            ledger.transfer("s0-a1", "s0-a1", 10)
+        self.assertEqual(ledger.shard_of("s0-a1").latest("s0-a1"), STARTING_BALANCE)
+
 
 if __name__ == "__main__":
     unittest.main()

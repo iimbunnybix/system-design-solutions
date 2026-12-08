@@ -74,6 +74,13 @@ class Ledger:
 
     def transfer(self, source: str, target: str, amount: int) -> None:
         """Move money; both sides get the same commit timestamp (as 2PC gives)."""
+        # Validate before touching the clock or any shard: a negative amount
+        # would bypass the overdraft guard below, and a self-transfer would
+        # write the same account twice at one timestamp and fail half-way.
+        if amount <= 0:
+            raise ValueError("transfer amount must be positive")
+        if source == target:
+            raise ValueError("source and target must be different accounts")
         self.clock += 1
         source_shard, target_shard = self.shard_of(source), self.shard_of(target)
         amount = min(amount, source_shard.latest(source))   # no overdrafts
