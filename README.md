@@ -111,6 +111,7 @@ Every problem folder has the same structure:
 | 094 | [A fourth coordination node was added "for redundancy", and the next zone outage stopped every write in the platform](problems/094-fourth-voter-in-second-zone-zone-outage-stops-all-writes) |
 | 095 | [After bigger cache nodes joined the cluster, the hit rate fell and the old nodes ran out of memory while the new ones sat mostly empty](problems/095-equal-vnodes-on-mixed-size-nodes-small-nodes-evict-hot-keys) |
 | 096 | [A write the cluster had acknowledged disappeared after two leader changes](problems/096-new-leader-commits-old-term-entry-acknowledged-write-overwritten) |
+| 097 | [Two customers were told they won the same giveaway, and replicas showed a different winner than the primary](problems/097-statement-replication-replicas-pick-different-giveaway-winners) |
 <!-- INDEX:END -->
 
 ## Run the tests
