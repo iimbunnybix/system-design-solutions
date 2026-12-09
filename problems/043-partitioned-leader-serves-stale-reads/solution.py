@@ -71,6 +71,9 @@ class Cluster:
         self.nodes = {name: Node(name) for name in names}
         self.blocked_links: set[frozenset[str]] = set()
         self.heartbeat_rounds = 0
+        # Who won each term's election. Sharing a term number with the leader
+        # (which every follower does) must not make a node a leader.
+        self.leader_of_term: dict[int, str] = {}
 
     def majority(self) -> int:
         """Votes or acknowledgements needed from the configured cluster."""
@@ -115,7 +118,13 @@ class Cluster:
         for node in voters:
             node.term = new_term
             node.last_heartbeat_ms = now
+        self.leader_of_term[new_term] = candidate
         return True
+
+    def is_leader_of_its_term(self, name: str) -> bool:
+        """True only for the node that won the election for its current term."""
+        node = self.nodes[name]
+        return self.leader_of_term.get(node.term) == name
 
     def heartbeat(self, leader: str) -> bool:
         """Send one heartbeat round; True if a majority acknowledged this term.
@@ -127,6 +136,11 @@ class Cluster:
         self.heartbeat_rounds += 1
         round_started_ms = self.clock.now_ms
         leader_node = self.nodes[leader]
+        # A follower that adopted the new term (e.g. the deposed leader after
+        # the partition heals) must not be able to collect a lease.
+        if not self.is_leader_of_its_term(leader):
+            leader_node.lease_expires_ms = -1
+            return False
         acknowledgements = 0
         for node in self.reachable_from(leader):
             if node.term > leader_node.term:
@@ -161,6 +175,8 @@ def linearizable_read(cluster: Cluster, leader: str, key: str) -> int | None:
     have been elected yet. After the lease, confirm with a majority first.
     """
     node = cluster.nodes[leader]
+    if not cluster.is_leader_of_its_term(leader):
+        raise NotLeader(f"{leader} did not win the election for term {node.term}")
     lease_is_valid = cluster.clock.now_ms < node.lease_expires_ms
     if not lease_is_valid and not cluster.heartbeat(leader):
         raise NotLeader(f"{leader} lost its lease and cannot reach a majority")

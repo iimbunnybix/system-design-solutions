@@ -85,6 +85,24 @@ class FixWithLeaseAndReadIndex(unittest.TestCase):
         with self.assertRaises(NotLeader):
             linearizable_read(cluster, "a", "balance")
 
+    def test_deposed_leader_refuses_reads_after_heal_and_new_term(self):
+        cluster, clock = healthy_cluster()
+        partition_and_replace_leader(cluster, clock)
+        clock.advance(5 * ELECTION_TIMEOUT_MS)
+        cluster.heal()
+        self.assertTrue(cluster.heartbeat("c"))
+        with self.assertRaises(NotLeader):
+            linearizable_read(cluster, "a", "balance")
+
+    def test_follower_sharing_the_term_cannot_serve_reads(self):
+        cluster, clock = healthy_cluster()
+        partition_and_replace_leader(cluster, clock)
+        cluster.heal()
+        self.assertTrue(cluster.heartbeat("c"))
+        with self.assertRaises(NotLeader):
+            linearizable_read(cluster, "b", "balance")
+        self.assertEqual(linearizable_read(cluster, "c", "balance"), 200)
+
     def test_minority_leader_cannot_write(self):
         cluster, clock = healthy_cluster()
         cluster.partition(OLD_SIDE, NEW_SIDE)
