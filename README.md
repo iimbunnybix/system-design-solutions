@@ -113,6 +113,7 @@ Every problem folder has the same structure:
 | 096 | [A write the cluster had acknowledged disappeared after two leader changes](problems/096-new-leader-commits-old-term-entry-acknowledged-write-overwritten) |
 | 097 | [Two customers were told they won the same giveaway, and replicas showed a different winner than the primary](problems/097-statement-replication-replicas-pick-different-giveaway-winners) |
 | 098 | [Adding one line to the top of a large file re-uploaded the entire file on every save](problems/098-one-byte-insert-reuploads-whole-file-fixed-size-chunks) |
+| 099 | [Two replicas showed different emails for the same user for weeks, and repair jobs never fixed it](problems/099-same-millisecond-writes-replicas-disagree-forever) |
 <!-- INDEX:END -->
 
 ## Run the tests
