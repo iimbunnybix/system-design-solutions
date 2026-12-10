@@ -116,6 +116,7 @@ Every problem folder has the same structure:
 | 099 | [Two replicas showed different emails for the same user for weeks, and repair jobs never fixed it](problems/099-same-millisecond-writes-replicas-disagree-forever) |
 | 100 | [A limited sneaker drop showed "sold out" within minutes, but only a quarter of the pairs were ever sold](problems/100-abandoned-carts-hold-stock-forever-product-shows-sold-out) |
 | 101 | [Stock updates were silently dropped for hours after the inventory service restarted](problems/101-stock-updates-silently-dropped-for-hours-after-the-inventory-service-restarted) |
+| 102 | [Doubling a topic's partitions processed cancellations before their orders, and cancelled orders shipped](problems/102-doubling-topic-partitions-processed-cancellations-before-their-orders-and-cancelled-orders-shipped) |
 <!-- INDEX:END -->
 
 ## Run the tests
