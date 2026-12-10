@@ -115,6 +115,7 @@ Every problem folder has the same structure:
 | 098 | [Adding one line to the top of a large file re-uploaded the entire file on every save](problems/098-one-byte-insert-reuploads-whole-file-fixed-size-chunks) |
 | 099 | [Two replicas showed different emails for the same user for weeks, and repair jobs never fixed it](problems/099-same-millisecond-writes-replicas-disagree-forever) |
 | 100 | [A limited sneaker drop showed "sold out" within minutes, but only a quarter of the pairs were ever sold](problems/100-abandoned-carts-hold-stock-forever-product-shows-sold-out) |
+| 101 | [Stock updates were silently dropped for hours after the inventory service restarted](problems/101-stock-updates-silently-dropped-for-hours-after-the-inventory-service-restarted) |
 <!-- INDEX:END -->
 
 ## Run the tests
