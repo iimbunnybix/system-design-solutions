@@ -119,6 +119,7 @@ Every problem folder has the same structure:
 | 102 | [Doubling a topic's partitions processed cancellations before their orders, and cancelled orders shipped](problems/102-doubling-topic-partitions-processed-cancellations-before-their-orders-and-cancelled-orders-shipped) |
 | 103 | [Couriers were dispatched to cancelled orders because the status index lagged behind](problems/103-couriers-were-dispatched-to-cancelled-orders-because-the-status-index-lagged-behind) |
 | 104 | [Flapping primary node took leadership back every time it returned; writes failed every 30 seconds](problems/104-flapping-primary-node-took-leadership-back-every-time-it-returned-writes-failed-every-30-seconds) |
+| 105 | [Customers were throttled at 43% of their purchased API quota because it was split evenly across regions](problems/105-customers-were-throttled-at-43-percent-of-their-purchased-api-quota-because-it-was-split-evenly-across-regions) |
 <!-- INDEX:END -->
 
 ## Run the tests
