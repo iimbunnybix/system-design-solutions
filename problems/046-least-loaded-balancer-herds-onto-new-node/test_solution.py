@@ -2,7 +2,7 @@ import random
 import unittest
 
 from solution import (BACKEND_SAFE_IN_FLIGHT, CLIENT_COUNT, NEW_NODE, REQUEST_DURATION_TICKS,
-                      TwoChoicesClient, build_cluster_with_new_node, fair_share, naive_pick,
+                      RandomChoiceClient, TwoChoicesClient, build_cluster_with_new_node, fair_share, naive_pick,
                       simulate_naive, simulate_two_choices)
 
 SEEDS = range(5)
@@ -34,6 +34,21 @@ class FixWithTwoRandomChoices(unittest.TestCase):
     def test_new_node_still_receives_its_share_of_traffic(self):
         stats = simulate_two_choices(seed=0)
         self.assertGreaterEqual(stats.peak_on_new_node, fair_share())
+
+    def test_randomness_alone_already_breaks_the_herd(self):
+        # Issue #40: the herd is broken by random sampling; pure random also stays safe.
+        for seed in SEEDS:
+            stats = simulate_two_choices(seed, client_class=RandomChoiceClient)
+            self.assertEqual(stats.overloaded_backend_ticks, 0)
+
+    def test_two_choices_gives_a_lower_total_peak_than_pure_random(self):
+        # The local-count comparison adds a small but real gain over pure random.
+        two_choices_total = 0
+        random_total = 0
+        for seed in SEEDS:
+            two_choices_total += simulate_two_choices(seed).peak_in_flight
+            random_total += simulate_two_choices(seed, client_class=RandomChoiceClient).peak_in_flight
+        self.assertLess(two_choices_total, random_total)
 
     def test_same_seed_gives_same_result(self):
         first = simulate_two_choices(seed=3)

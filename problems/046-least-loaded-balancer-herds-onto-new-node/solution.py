@@ -105,6 +105,17 @@ class TwoChoicesClient:
             self.my_finishing_ticks[name] = [tick for tick in ticks if tick > now]
 
 
+class RandomChoiceClient(TwoChoicesClient):
+    """Baseline: one uniformly random backend per request, no load comparison.
+
+    Kept so the README can show how much of the fix comes from randomness alone.
+    """
+
+    def pick(self, now: int) -> str:
+        """Pick any backend at random."""
+        return self.rng.choice(self.backends)
+
+
 class LoadStats:
     """What the on-call engineer would see on the per-backend dashboard."""
 
@@ -140,8 +151,15 @@ def simulate_naive(ticks: int = SIMULATION_TICKS) -> LoadStats:
     return stats
 
 
-def simulate_two_choices(seed: int, ticks: int = SIMULATION_TICKS) -> LoadStats:
-    """Same traffic, but each client uses two random choices on local counts."""
+def simulate_two_choices(
+    seed: int,
+    ticks: int = SIMULATION_TICKS,
+    client_class: type[TwoChoicesClient] = TwoChoicesClient,
+) -> LoadStats:
+    """Same traffic, but each client uses two random choices on local counts.
+
+    Pass client_class=RandomChoiceClient to run the pure-random baseline.
+    """
     cluster = build_cluster_with_new_node()
     stats = LoadStats()
     backends = list(cluster.finishing_ticks)
@@ -149,7 +167,7 @@ def simulate_two_choices(seed: int, ticks: int = SIMULATION_TICKS) -> LoadStats:
     clients = []
     for _ in range(CLIENT_COUNT):
         # Each client gets its own seeded generator, as separate processes would.
-        clients.append(TwoChoicesClient(backends, random.Random(rng.random())))
+        clients.append(client_class(backends, random.Random(rng.random())))
     for now in range(ticks):
         cluster.finish_requests(now)
         for client in clients:

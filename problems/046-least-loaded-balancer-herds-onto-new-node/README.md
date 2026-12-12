@@ -36,18 +36,26 @@ effect described in Mitzenmacher's analysis of stale load information.
    counted locally, so the information is never stale.
 
 Random sampling means different clients pick different pairs, so they do not
-move as one herd; comparing two choices instead of picking one at random
-avoids most of the imbalance of pure random placement.
+move as one herd. **The randomness is what fixes the incident**: even a plain
+random pick (`RandomChoiceClient`, kept as a baseline) never overloads a
+backend. Comparing two choices adds only a small gain here, because each
+client has at most 5 requests in flight across 11 backends, so its local
+counts are almost always 0 or 1 and the comparison rarely changes the pick.
 
 Results (same traffic, seeds 0-4):
 
 | Balancer | Peak in-flight on any backend | Peak on new node | Overloaded backend-ticks |
 |---|---|---|---|
 | Least loaded from shared report | 500 | 500 | 80 |
+| Pure random pick (baseline) | 64-74 | 56-62 | **0** |
 | Two random choices, local counts | 65-70 | 53-57 | **0** |
 
-The peaks above the fair share of 45 come mostly from the warm backends'
-starting load of 50 plus random imbalance, all well under the limit of 80.
+Summed over the five seeds, the peak is 336 with two choices against 345 with
+pure random. The peaks above the fair share of 45 are random imbalance (they
+stay at 60-65 even after the warm backends' starting load has drained), and
+all stay well under the limit of 80. The advantage of two choices grows when
+each client sends more traffic, or when the comparison uses server-reported
+load instead of local counts.
 
 ## Trade-offs
 - **Local counts ignore other clients' load.** If one backend is slow for
