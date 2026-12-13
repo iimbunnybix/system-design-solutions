@@ -121,6 +121,7 @@ Every problem folder has the same structure:
 | 104 | [Flapping primary node took leadership back every time it returned; writes failed every 30 seconds](problems/104-flapping-primary-node-took-leadership-back-every-time-it-returned-writes-failed-every-30-seconds) |
 | 105 | [Customers were throttled at 43% of their purchased API quota because it was split evenly across regions](problems/105-customers-were-throttled-at-43-percent-of-their-purchased-api-quota-because-it-was-split-evenly-across-regions) |
 | 106 | [Duplicate order IDs after NTP stepped the clock back and the ID service was restarted](problems/106-duplicate-order-ids-after-ntp-stepped-the-clock-back-and-the-id-service-was-restarted) |
+| 107 | [Order consumer down over a long weekend silently skipped four days of orders after restart](problems/107-order-consumer-down-over-a-long-weekend-silently-skipped-four-days-of-orders-after-restart) |
 <!-- INDEX:END -->
 
 ## Run the tests
