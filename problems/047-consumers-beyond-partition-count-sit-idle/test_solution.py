@@ -96,8 +96,19 @@ class EdgeCases(unittest.TestCase):
         self.assertEqual(drain_seconds(100, inflow_per_second=700, capacity_per_second=700),
                          math.inf)
 
-    def test_empty_backlog_drains_immediately(self):
-        self.assertEqual(drain_seconds(0, inflow_per_second=900, capacity_per_second=700), 0.0)
+    def test_empty_backlog_drains_immediately_when_consumer_keeps_up(self):
+        self.assertEqual(drain_seconds(0, inflow_per_second=500, capacity_per_second=700), 0.0)
+
+    def test_empty_backlog_with_inflow_equal_to_capacity_stays_drained(self):
+        self.assertEqual(drain_seconds(0, inflow_per_second=700, capacity_per_second=700), 0.0)
+
+    def test_empty_backlog_with_inflow_above_capacity_never_drains(self):
+        self.assertEqual(drain_seconds(0, inflow_per_second=900, capacity_per_second=700),
+                         math.inf)
+
+    def test_overloaded_group_with_no_backlog_yet_is_not_reported_healthy(self):
+        topic = even_topic(2, 0, 2000)
+        self.assertEqual(naive_scale_consumers(topic, 2), math.inf)
 
     def test_tiny_load_still_needs_one_partition(self):
         self.assertEqual(partitions_needed(1, PER_CONSUMER_PER_SECOND, HEADROOM), 1)

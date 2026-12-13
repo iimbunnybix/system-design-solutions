@@ -74,12 +74,20 @@ def idle_consumers(assignment: dict[str, list[int]]) -> list[str]:
 
 
 def drain_seconds(backlog: int, inflow_per_second: float, capacity_per_second: float) -> float:
-    """Time for one consumer to empty its backlog while new messages keep arriving."""
-    if backlog == 0:
-        return 0.0
+    """Time for one consumer to empty its backlog while new messages keep arriving.
+
+    Returns math.inf when the lag never reaches zero, including a consumer whose
+    backlog is empty right now but whose inflow is above its capacity.
+    """
     # Only the capacity left over after keeping up with new messages eats the backlog.
     spare = capacity_per_second - inflow_per_second
-    if spare <= 0:
+    # Checked before the empty-backlog case: an overloaded consumer's lag grows
+    # from zero, so "drained in 0 s" would hide the problem.
+    if spare < 0:
+        return math.inf
+    if backlog == 0:
+        return 0.0
+    if spare == 0:
         return math.inf
     return backlog / spare
 
