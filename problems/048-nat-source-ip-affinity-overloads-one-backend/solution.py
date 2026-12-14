@@ -75,6 +75,10 @@ class HashRing:
 
     def lookup(self, key: str) -> str:
         """Backend owning the first point at or after the key's hash (wrapping round)."""
+        # remove() can empty the ring when every backend fails its health check;
+        # say so clearly instead of crashing with a bare IndexError.
+        if not self.points:
+            raise LookupError("no backends in the ring")
         index = bisect.bisect_left(self.points, stable_hash(key))
         if index == len(self.points):
             index = 0

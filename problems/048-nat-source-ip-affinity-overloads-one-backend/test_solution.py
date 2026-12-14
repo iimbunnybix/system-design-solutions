@@ -123,6 +123,12 @@ class HashRingBehaviour(unittest.TestCase):
         with self.assertRaises(ValueError):
             HashRing([])
 
+    def test_routing_after_every_backend_is_removed_raises_a_clear_error(self):
+        balancer = SessionAffinityBalancer(["backend-0"], random.Random(1))
+        balancer.ring.remove("backend-0")
+        with self.assertRaisesRegex(LookupError, "no backends"):
+            balancer.route(Request("1.2.3.4", "abc"))
+
 
 if __name__ == "__main__":
     unittest.main()
