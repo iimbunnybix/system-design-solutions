@@ -124,6 +124,7 @@ Every problem folder has the same structure:
 | 107 | [Order consumer down over a long weekend silently skipped four days of orders after restart](problems/107-order-consumer-down-over-a-long-weekend-silently-skipped-four-days-of-orders-after-restart) |
 | 108 | [SMS provider suspended the account because the fixed-window rate limiter let twice the limit through at each minute boundary](problems/108-sms-provider-suspended-the-account-because-the-fixed-window-rate-limiter-let-twice-the-limit-through-at-each-minute-boundary) |
 | 109 | [Payment authorisations waited 3x longer on sale day after only 7.5% more traffic because the pool was sized to run 90% busy](problems/109-payment-queue-wait-tripled-on-7-percent-more-traffic-because-workers-were-sized-to-run-90-percent-busy) |
+| 110 | [Coordination service overloaded every night because each lock release woke all 500 waiting workers](problems/110-coordination-service-overloaded-because-every-lock-release-woke-all-500-waiting-workers) |
 <!-- INDEX:END -->
 
 ## Run the tests
