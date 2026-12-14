@@ -123,6 +123,7 @@ Every problem folder has the same structure:
 | 106 | [Duplicate order IDs after NTP stepped the clock back and the ID service was restarted](problems/106-duplicate-order-ids-after-ntp-stepped-the-clock-back-and-the-id-service-was-restarted) |
 | 107 | [Order consumer down over a long weekend silently skipped four days of orders after restart](problems/107-order-consumer-down-over-a-long-weekend-silently-skipped-four-days-of-orders-after-restart) |
 | 108 | [SMS provider suspended the account because the fixed-window rate limiter let twice the limit through at each minute boundary](problems/108-sms-provider-suspended-the-account-because-the-fixed-window-rate-limiter-let-twice-the-limit-through-at-each-minute-boundary) |
+| 109 | [Payment authorisations waited 3x longer on sale day after only 7.5% more traffic because the pool was sized to run 90% busy](problems/109-payment-queue-wait-tripled-on-7-percent-more-traffic-because-workers-were-sized-to-run-90-percent-busy) |
 <!-- INDEX:END -->
 
 ## Run the tests
