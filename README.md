@@ -126,6 +126,7 @@ Every problem folder has the same structure:
 | 109 | [Payment authorisations waited 3x longer on sale day after only 7.5% more traffic because the pool was sized to run 90% busy](problems/109-payment-queue-wait-tripled-on-7-percent-more-traffic-because-workers-were-sized-to-run-90-percent-busy) |
 | 110 | [Coordination service overloaded every night because each lock release woke all 500 waiting workers](problems/110-coordination-service-overloaded-because-every-lock-release-woke-all-500-waiting-workers) |
 | 111 | [Opening a busy merchant's wallet took longer every month because each load replayed its whole event history](problems/111-opening-a-busy-merchants-wallet-took-longer-every-month-because-each-load-replayed-its-whole-event-history) |
+| 112 | [One slow disk made every save slow because writes waited for all three copies](problems/112-one-slow-disk-made-every-save-slow-because-writes-waited-for-all-three-copies) |
 <!-- INDEX:END -->
 
 ## Run the tests
