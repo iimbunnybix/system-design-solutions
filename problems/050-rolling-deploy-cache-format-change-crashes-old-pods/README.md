@@ -28,13 +28,20 @@ shared data contract, but it was treated as private to each release.
   **cache miss**: it counts it in `decode_failures`, reloads from the
   database and overwrites the bad entry. A bad cache value becomes extra
   latency, never an error page.
-- Rolling back is safe: v1 pods find their `v1` entries still in place.
+- `invalidate_product` must be called on every price change. It deletes the
+  product's key for **every live schema version** (`LIVE_SCHEMA_VERSIONS`), not
+  just the one the updating pod uses.
+- Rolling back is then safe: v1 pods find `v1` entries in a format they
+  understand, and a product whose price changed during the rollout is reloaded
+  from the database instead of showing its old price.
 
 ## Trade-offs
 - During the rollout the cache holds both formats, so memory use for these
   keys temporarily doubles and the new version starts with a cold namespace
   (a burst of database reads). Pre-warming the new keys before the rollout,
   or a TTL that lets old keys age out, limits both.
+- `LIVE_SCHEMA_VERSIONS` has to list every version that can still run. Forgetting
+  one brings stale prices back, so a TTL on the entries is a useful second limit.
 - The alternative is an additive, backward-compatible format change (new
   fields only, readers ignore unknown fields) over two releases. That keeps
   one namespace but needs discipline and an "expand, then contract" plan.

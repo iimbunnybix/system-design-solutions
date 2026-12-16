@@ -28,6 +28,9 @@ class SharedCache:
     def set(self, key: str, value: str) -> None:
         self.values[key] = value
 
+    def delete(self, key: str) -> None:
+        self.values.pop(key, None)
+
 
 @dataclass(frozen=True)
 class ProductFormat:
@@ -49,6 +52,8 @@ def _render_v2(product: dict) -> str:
 
 V1_FORMAT = ProductFormat(1, json.dumps, json.loads, _render_v1)
 V2_FORMAT = ProductFormat(2, json.dumps, json.loads, _render_v2)
+# Every schema version that may still be running or be rolled back to.
+LIVE_SCHEMA_VERSIONS = (V1_FORMAT.schema_version, V2_FORMAT.schema_version)
 
 
 def naive_cache_key(product_id: int) -> str:
@@ -59,6 +64,16 @@ def naive_cache_key(product_id: int) -> str:
 def versioned_cache_key(product_id: int, schema_version: int) -> str:
     """Fixed key: each schema version has its own namespace in the shared cache."""
     return f"product:v{schema_version}:{product_id}"
+
+
+def invalidate_product(cache: SharedCache, product_id: int) -> None:
+    """Drop a changed product from the cache for every live version.
+
+    Deleting only the current version's key would leave the old price in the
+    other version's key, and old or rolled-back pods would keep serving it.
+    """
+    for schema_version in LIVE_SCHEMA_VERSIONS:
+        cache.delete(versioned_cache_key(product_id, schema_version))
 
 
 @dataclass
