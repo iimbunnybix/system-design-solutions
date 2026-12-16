@@ -127,6 +127,7 @@ Every problem folder has the same structure:
 | 110 | [Coordination service overloaded every night because each lock release woke all 500 waiting workers](problems/110-coordination-service-overloaded-because-every-lock-release-woke-all-500-waiting-workers) |
 | 111 | [Opening a busy merchant's wallet took longer every month because each load replayed its whole event history](problems/111-opening-a-busy-merchants-wallet-took-longer-every-month-because-each-load-replayed-its-whole-event-history) |
 | 112 | [One slow disk made every save slow because writes waited for all three copies](problems/112-one-slow-disk-made-every-save-slow-because-writes-waited-for-all-three-copies) |
+| 113 | [The live order dashboard froze for the whole platform every night after one small market went to sleep](problems/113-one-quiet-partition-stops-all-results-of-the-stream-job) |
 <!-- INDEX:END -->
 
 ## Run the tests
