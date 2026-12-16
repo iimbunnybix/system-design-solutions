@@ -128,6 +128,7 @@ Every problem folder has the same structure:
 | 111 | [Opening a busy merchant's wallet took longer every month because each load replayed its whole event history](problems/111-opening-a-busy-merchants-wallet-took-longer-every-month-because-each-load-replayed-its-whole-event-history) |
 | 112 | [One slow disk made every save slow because writes waited for all three copies](problems/112-one-slow-disk-made-every-save-slow-because-writes-waited-for-all-three-copies) |
 | 113 | [The live order dashboard froze for the whole platform every night after one small market went to sleep](problems/113-one-quiet-partition-stops-all-results-of-the-stream-job) |
+| 114 | [Every data-center power cut destroyed some customer files, although each file had three copies on three servers](problems/114-random-replica-placement-loses-data-in-every-power-cut) |
 <!-- INDEX:END -->
 
 ## Run the tests
