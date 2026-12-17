@@ -127,6 +127,18 @@ class FixSelfRefutation(unittest.TestCase):
         table = MembershipTable("cache-b")
         self.assertIsNone(table.apply(GossipMessage("cache-b", alive(0))))
 
+    def test_node_restarted_at_zero_rejoins_once_it_hears_it_is_dead(self):
+        observer = MembershipTable("cache-a")
+        observer.apply(GossipMessage(CRASHED_NODE, dead(0)))
+        restarted = MembershipTable(CRASHED_NODE)
+        # Its own "alive at 0" cannot beat the "dead at 0" that peers hold.
+        observer.apply(GossipMessage(CRASHED_NODE, restarted.members[CRASHED_NODE]))
+        self.assertEqual(observer.status_of(CRASHED_NODE), DEAD)
+        # Hearing the rumour about itself is what lets it pick a higher number.
+        refutation = restarted.apply(GossipMessage(CRASHED_NODE, dead(0)))
+        observer.apply(refutation)
+        self.assertEqual(observer.status_of(CRASHED_NODE), ALIVE)
+
 
 if __name__ == "__main__":
     unittest.main()

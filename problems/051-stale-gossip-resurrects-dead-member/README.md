@@ -34,8 +34,10 @@ Use SWIM-style **incarnation numbers** (`MembershipTable`, `overrides`):
 
 ## Trade-offs
 - The member must remember its incarnation across restarts (or start from a
-  value guaranteed higher, e.g. a timestamp); if it restarts at 0 it cannot
-  rejoin until the "dead" entry is garbage-collected.
+  value guaranteed higher, e.g. a timestamp). If it restarts at 0, peers keep
+  treating it as dead until one of them gossips the "dead" entry back to it;
+  only then does it answer with a higher incarnation. Peers must therefore
+  still send some gossip to members they believe are dead.
 - "Dead" entries must be kept for a while (like tombstones) so stale "alive"
   rumours still meet them; dropping them too early reintroduces the bug.
 - Suspects still get traffic here, as in SWIM, to avoid evicting healthy nodes
