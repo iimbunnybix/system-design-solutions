@@ -53,6 +53,10 @@ class LedgerShard:
         # treating our own lock as "busy" would break the promise we made.
         if self.states.get(transaction_id) == PREPARED:
             return True
+        # A finished transaction must never be prepared again, or the next
+        # commit would apply its change a second time.
+        if self.states.get(transaction_id) in (COMMITTED, ABORTED):
+            return False
         if self.locked_by is not None or self.balance + change < 0:
             self.states[transaction_id] = ABORTED
             return False
@@ -101,6 +105,14 @@ def collect_votes(transaction_id: str, changes: list[tuple[LedgerShard, int]]) -
     return decision
 
 
+def resend_decision(transaction_id: str, changes: list[tuple[LedgerShard, int]],
+                    decision: str) -> str:
+    """Send an already logged decision to every shard again; safe to repeat."""
+    for shard, _change in changes:
+        shard.finish(transaction_id, decision)
+    return decision
+
+
 def run_transaction(transaction_id: str, changes: list[tuple[LedgerShard, int]],
                     log: DecisionLog | None, crash_after_messages: int | None = None) -> str:
     """Run two-phase commit; `log=None` is the original, unlogged coordinator.
@@ -108,6 +120,10 @@ def run_transaction(transaction_id: str, changes: list[tuple[LedgerShard, int]],
     `crash_after_messages` makes the coordinator die after sending the
     decision to that many shards, the moment that split real transfers.
     """
+    if log is not None and log.lookup(transaction_id) is not None:
+        # A retry of a transaction that was already decided: re-send the same
+        # decision (finish ignores repeats) instead of voting again.
+        return resend_decision(transaction_id, changes, log.lookup(transaction_id))
     decision = collect_votes(transaction_id, changes)
     if log is not None:
         # The fix: the decision is durable before any shard can act on it.

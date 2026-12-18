@@ -116,5 +116,23 @@ class FixVoting(unittest.TestCase):
         self.assertIsNone(receiver.locked_by)
 
 
+    def test_retrying_a_finished_transfer_does_not_move_money_twice(self):
+        sender, receiver = two_shards()
+        log = DecisionLog()
+        run_transaction(TRANSFER_ID, transfer(sender, receiver), log)
+        # The caller lost the reply and retries with the same transaction ID.
+        decision = run_transaction(TRANSFER_ID, transfer(sender, receiver), log)
+        self.assertEqual(decision, COMMIT)
+        self.assertEqual(sender.balance, STARTING_BALANCE - TRANSFER_AMOUNT)
+        self.assertEqual(receiver.balance, STARTING_BALANCE + TRANSFER_AMOUNT)
+
+    def test_prepare_for_a_finished_transaction_leaves_its_state_alone(self):
+        sender, receiver = two_shards()
+        run_transaction(TRANSFER_ID, transfer(sender, receiver), DecisionLog())
+        self.assertFalse(receiver.prepare(TRANSFER_ID, TRANSFER_AMOUNT))
+        self.assertEqual(receiver.states[TRANSFER_ID], COMMITTED)
+        self.assertIsNone(receiver.locked_by)
+
+
 if __name__ == "__main__":
     unittest.main()
