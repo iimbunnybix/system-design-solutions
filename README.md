@@ -132,6 +132,7 @@ Every problem folder has the same structure:
 | 115 | [The network between two regions was full although almost nobody was editing anything](problems/115-two-regions-send-the-same-change-back-and-forth-forever) |
 | 116 | [The nightly job took eight hours instead of two, while 19 of its 20 machines had nothing to do](problems/116-one-slow-machine-delays-the-whole-nightly-job) |
 | 117 | [Every deploy logged out all users because sessions lived in server memory](problems/117-every-deploy-logged-out-all-users-because-sessions-lived-in-server-memory) |
+| 118 | [Retrying a failed broadcast sent the same push notification five times](problems/118-retrying-a-failed-broadcast-sent-the-same-push-notification-five-times) |
 <!-- INDEX:END -->
 
 ## Run the tests
