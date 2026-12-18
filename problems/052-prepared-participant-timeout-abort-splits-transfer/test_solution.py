@@ -103,5 +103,18 @@ class FixVoting(unittest.TestCase):
         self.assertFalse(receiver.prepare("transfer-2", 100))
 
 
+    def test_repeated_prepare_keeps_the_yes_vote_and_commit_still_applies(self):
+        sender, receiver = two_shards()
+        log = DecisionLog()
+        self.assertTrue(sender.prepare(TRANSFER_ID, -TRANSFER_AMOUNT))
+        self.assertTrue(receiver.prepare(TRANSFER_ID, TRANSFER_AMOUNT))
+        # The network delivers the prepare message to the receiver a second time.
+        self.assertTrue(receiver.prepare(TRANSFER_ID, TRANSFER_AMOUNT))
+        log.record(TRANSFER_ID, COMMIT)
+        recover_coordinator(TRANSFER_ID, [sender, receiver], log)
+        self.assertEqual(receiver.balance, STARTING_BALANCE + TRANSFER_AMOUNT)
+        self.assertIsNone(receiver.locked_by)
+
+
 if __name__ == "__main__":
     unittest.main()

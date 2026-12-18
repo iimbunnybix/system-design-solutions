@@ -49,6 +49,10 @@ class LedgerShard:
 
     def prepare(self, transaction_id: str, change: int) -> bool:
         """Phase 1: vote yes only if the change can be applied, and lock the account."""
+        # A resent or duplicated prepare must repeat the earlier yes vote:
+        # treating our own lock as "busy" would break the promise we made.
+        if self.states.get(transaction_id) == PREPARED:
+            return True
         if self.locked_by is not None or self.balance + change < 0:
             self.states[transaction_id] = ABORTED
             return False
