@@ -134,6 +134,7 @@ Every problem folder has the same structure:
 | 117 | [Every deploy logged out all users because sessions lived in server memory](problems/117-every-deploy-logged-out-all-users-because-sessions-lived-in-server-memory) |
 | 118 | [Retrying a failed broadcast sent the same push notification five times](problems/118-retrying-a-failed-broadcast-sent-the-same-push-notification-five-times) |
 | 119 | [Rate limiter memory grew with attack traffic because the sliding log stored every request, including rejected ones](problems/119-rate-limiter-memory-grew-with-attack-traffic-because-the-sliding-log-stored-every-request-including-rejected-ones) |
+| 120 | [Second identical wallet top-up vanished because the queue deduplicated messages by content hash](problems/120-second-identical-wallet-top-up-vanished-because-the-queue-deduplicated-messages-by-content-hash) |
 <!-- INDEX:END -->
 
 ## Run the tests
