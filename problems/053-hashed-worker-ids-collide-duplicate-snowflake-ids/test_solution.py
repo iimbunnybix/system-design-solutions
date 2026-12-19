@@ -1,6 +1,6 @@
 import unittest
 
-from solution import (LEASE_TTL_MS, MAX_WORKER_IDS, RENEW_SAFETY_MARGIN_MS, IdGenerator,
+from solution import (ClockMovedBackwards, LEASE_TTL_MS, MAX_WORKER_IDS, RENEW_SAFETY_MARGIN_MS, IdGenerator,
                       LeaseExpired, NoWorkerIdAvailable, WorkerIdRegistry,
                       chance_of_any_collision, leased_generator, naive_worker_id)
 
@@ -120,6 +120,21 @@ class FixGeneratorStopsWithoutLease(unittest.TestCase):
         ids = ids_from(self.generator, 3)
         self.assertEqual(len(set(ids)), 3)
         self.assertEqual(ids, sorted(ids))
+
+    def test_clock_stepping_backwards_is_refused(self):
+        ids_from(self.generator, 3)
+        self.clock.advance(-1)
+        with self.assertRaises(ClockMovedBackwards):
+            self.generator.next_id()
+
+    def test_no_duplicates_after_the_clock_steps_back_and_returns(self):
+        first_ids = ids_from(self.generator, 3)
+        self.clock.advance(-1)
+        with self.assertRaises(ClockMovedBackwards):
+            self.generator.next_id()
+        self.clock.advance(1)
+        later_ids = ids_from(self.generator, 3)
+        self.assertEqual(len(set(first_ids + later_ids)), 6)
 
 
 if __name__ == "__main__":

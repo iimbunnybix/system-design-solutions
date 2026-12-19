@@ -31,6 +31,9 @@ ZooKeeper or a database row with a compare-and-set):
   `RENEW_SAFETY_MARGIN_MS = 5 s` before the lease ends. A pod that was paused
   (GC, VM freeze) and lost its lease cannot keep issuing IDs under a worker ID
   that another pod now owns, and its renewal fails.
+- If the clock steps backwards (NTP correction, resumed VM), the generator
+  raises `ClockMovedBackwards` instead of reusing milliseconds it already
+  issued IDs for. Callers retry once the clock has caught up.
 
 ## Trade-offs
 - Start-up now depends on the registry. Pods already running keep issuing
@@ -39,6 +42,10 @@ ZooKeeper or a database row with a compare-and-set):
 - Safety depends on the pod's clock not running slow relative to the
   registry by more than the margin. Larger margins are safer but need more
   frequent renewals.
+- Refusing on a backwards clock means a short burst of errors after a large
+  NTP step. Alternatives: keep issuing from `last_timestamp_ms` with the
+  sequence until the clock catches up (fine for small steps, but exhausts
+  the 4,096-per-ms sequence on long ones), or run the clock in slew mode.
 - Alternatives: a Kubernetes StatefulSet ordinal (unique while the set
   has fewer than 1,024 replicas, but two clusters or a manual pod break it),
   database block allocation of ID ranges, or 128-bit random IDs (UUIDv4/v7),

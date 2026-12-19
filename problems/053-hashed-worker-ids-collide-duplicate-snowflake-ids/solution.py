@@ -31,6 +31,10 @@ class LeaseExpired(Exception):
     """The pod no longer owns its worker ID, so issuing IDs could duplicate."""
 
 
+class ClockMovedBackwards(Exception):
+    """The clock is behind the last millisecond used; issuing now could repeat IDs."""
+
+
 def compose_id(timestamp_ms: int, worker_id: int, sequence: int) -> int:
     """Pack the three fields into one 64-bit ID."""
     return (timestamp_ms << (WORKER_ID_BITS + SEQUENCE_BITS)) | (worker_id << SEQUENCE_BITS) | sequence
@@ -111,6 +115,12 @@ class IdGenerator:
         """Return a new ID; the sequence separates IDs within one millisecond."""
         now_ms = self.clock_ms()
         self._check_lease(now_ms)
+        # An NTP step back or a resumed VM would let us reach a millisecond we
+        # already used and hand out the same IDs again, so refuse until the
+        # clock catches up (the caller retries a moment later).
+        if now_ms < self.last_timestamp_ms:
+            raise ClockMovedBackwards(
+                f"clock is {self.last_timestamp_ms - now_ms} ms behind the last issued ID")
         if now_ms == self.last_timestamp_ms:
             if self.sequence == MAX_SEQUENCE:
                 raise OverflowError("sequence exhausted for this millisecond")
