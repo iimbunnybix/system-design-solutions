@@ -136,6 +136,7 @@ Every problem folder has the same structure:
 | 119 | [Rate limiter memory grew with attack traffic because the sliding log stored every request, including rejected ones](problems/119-rate-limiter-memory-grew-with-attack-traffic-because-the-sliding-log-stored-every-request-including-rejected-ones) |
 | 120 | [Second identical wallet top-up vanished because the queue deduplicated messages by content hash](problems/120-second-identical-wallet-top-up-vanished-because-the-queue-deduplicated-messages-by-content-hash) |
 | 121 | [Guest checkouts all landed on one partition because their empty user id was the partition key](problems/121-guest-checkouts-all-landed-on-one-partition-because-their-empty-user-id-was-the-partition-key) |
+| 122 | [Bulk order import created duplicate order ids because the id sequence wrapped within one millisecond](problems/122-bulk-order-import-created-duplicate-order-ids-because-the-id-sequence-wrapped-within-one-millisecond) |
 <!-- INDEX:END -->
 
 ## Run the tests
