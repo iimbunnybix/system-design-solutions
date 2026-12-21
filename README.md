@@ -138,6 +138,7 @@ Every problem folder has the same structure:
 | 121 | [Guest checkouts all landed on one partition because their empty user id was the partition key](problems/121-guest-checkouts-all-landed-on-one-partition-because-their-empty-user-id-was-the-partition-key) |
 | 122 | [Bulk order import created duplicate order ids because the id sequence wrapped within one millisecond](problems/122-bulk-order-import-created-duplicate-order-ids-because-the-id-sequence-wrapped-within-one-millisecond) |
 | 123 | [After the balance service was rebuilt, every wallet showed only its last transaction as the balance](problems/123-rebuilt-wallets-showed-only-the-last-transaction-because-the-change-log-was-compacted) |
+| 124 | [Doubling the cache servers cost twice as much and left every server almost as busy as before](problems/124-doubling-the-cache-servers-did-not-help-because-every-page-still-asked-every-server) |
 <!-- INDEX:END -->
 
 ## Run the tests
