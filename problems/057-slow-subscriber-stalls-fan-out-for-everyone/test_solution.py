@@ -7,6 +7,11 @@ MESSAGES = 100
 SLOW_TICKS = 10  # the congested client takes 10 ticks per message
 
 
+def latency_bound(subscriber: Subscriber) -> int:
+    """Worst-case delay with drop_oldest: full queue plus the in-flight message."""
+    return (subscriber.queue_limit + 1) * subscriber.ticks_per_message - 1
+
+
 def audience(slow_policy: str = "disconnect") -> list[Subscriber]:
     """Two healthy clients and one on a congested mobile link."""
     return [Subscriber("fast-1", 1), Subscriber("fast-2", 1),
@@ -52,9 +57,16 @@ class FixIsolatesSubscribers(unittest.TestCase):
         subscribers = audience(slow_policy=DROP_OLDEST)
         isolated_broadcast(MESSAGES, subscribers, extra_ticks=100)
         slow = subscribers[2]
-        # At most queue_limit messages ahead of it, each taking SLOW_TICKS.
-        self.assertLessEqual(worst_latency(slow), slow.queue_limit * SLOW_TICKS + 1)
+        # A full queue ahead of it plus the in-flight message, each SLOW_TICKS.
+        self.assertLessEqual(worst_latency(slow), latency_bound(slow))
         self.assertEqual(slow.delivered[-1][0], MESSAGES - 1)
+
+    def test_in_flight_message_adds_one_delivery_to_the_bound(self):
+        slow = Subscriber("slow", 3, queue_limit=8, overflow_policy=DROP_OLDEST)
+        isolated_broadcast(200, [slow], extra_ticks=500)
+        # 26 ticks: more than queue_limit x 3 = 24, exactly the stated bound.
+        self.assertGreater(worst_latency(slow), slow.queue_limit * 3)
+        self.assertEqual(worst_latency(slow), latency_bound(slow))
 
     def test_drop_oldest_counts_what_it_discarded(self):
         subscribers = audience(slow_policy=DROP_OLDEST)

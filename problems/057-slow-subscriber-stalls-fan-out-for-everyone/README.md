@@ -36,8 +36,11 @@ without limit; there was no bound on how far behind a subscriber may fall.
     tests the slow client is cut off at tick 9.
   - `drop_oldest` for "latest value wins" feeds like scores: the stalest
     queued update is discarded. Its delay is then bounded by
-    `queue_limit × ticks_per_message` (81 ticks in the tests, with a limit
-    of 8), instead of growing forever, and it still ends on the newest score.
+    `(queue_limit + 1) × ticks_per_message - 1`: a full queue ahead of it
+    plus the message already being delivered, which no longer sits in the
+    queue. In the tests that is at most 89 ticks for a limit of 8 at 10
+    ticks per message (81 measured), instead of growing forever, and it
+    still ends on the newest score.
 - Dropped messages are counted, so slow clients show up on dashboards.
 
 ## Trade-offs
