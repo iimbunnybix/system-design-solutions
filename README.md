@@ -141,6 +141,7 @@ Every problem folder has the same structure:
 | 124 | [Doubling the cache servers cost twice as much and left every server almost as busy as before](problems/124-doubling-the-cache-servers-did-not-help-because-every-page-still-asked-every-server) |
 | 125 | [Freshly uploaded photos showed as broken because the orphan cleaner deleted files whose database row was not written yet](problems/125-freshly-uploaded-photos-showed-as-broken-because-the-orphan-cleaner-deleted-files-whose-database-row-was-not-written-yet) |
 | 126 | [The most-read help articles became slow because storage tiering moved documents to cold storage by age instead of by last access](problems/126-the-most-read-help-articles-became-slow-because-storage-tiering-moved-documents-to-cold-storage-by-age-instead-of-by-last-access) |
+| 127 | [Product search returned nothing for twenty minutes every night because the reindex job rebuilt the live index in place](problems/127-product-search-returned-nothing-for-twenty-minutes-every-night-because-the-reindex-job-rebuilt-the-live-index-in-place) |
 <!-- INDEX:END -->
 
 ## Run the tests
