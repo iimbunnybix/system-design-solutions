@@ -52,6 +52,15 @@ class FixShuffleSharding(unittest.TestCase):
             if len(set(shuffle_shard(tenant, workers)) & poison_shard) == 1:
                 self.assertTrue(tenant_is_served(fleet, tenant, workers), tenant)
 
+    def test_about_44_percent_of_tenants_share_exactly_one_worker_with_the_poison_tenant(self):
+        workers = worker_names()
+        poison_shard = set(shuffle_shard(POISON_TENANT, workers))
+        sharing_one = 0
+        for tenant in other_tenants():
+            if len(set(shuffle_shard(tenant, workers)) & poison_shard) == 1:
+                sharing_one += 1
+        self.assertEqual(sharing_one, 442)
+
     def test_shard_is_stable_for_a_tenant(self):
         workers = worker_names()
         self.assertEqual(shuffle_shard("tenant-42", workers), shuffle_shard("tenant-42", workers))

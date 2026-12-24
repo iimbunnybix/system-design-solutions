@@ -29,8 +29,8 @@ retries) only ever go to those two.
   only its own two workers; another tenant loses service only if it has
   exactly the same pair. In the tests, 28 of 1,000 other tenants (2.8%) go
   down, close to the expected 1 in 28, instead of 100%.
-- Tenants that share just one worker with the poison tenant (47% of them in
-  the tests) keep working, because their client retries on the other worker
+- Tenants that share just one worker with the poison tenant (44% of them in
+  the tests, close to the expected 12 in 28) keep working, because their client retries on the other worker
   in their shard.
 
 ## Trade-offs
