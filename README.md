@@ -144,6 +144,7 @@ Every problem folder has the same structure:
 | 127 | [Product search returned nothing for twenty minutes every night because the reindex job rebuilt the live index in place](problems/127-product-search-returned-nothing-for-twenty-minutes-every-night-because-the-reindex-job-rebuilt-the-live-index-in-place) |
 | 128 | [Cancelled orders were shipped because a failed update went to the retry topic and was applied after the cancellation](problems/128-cancelled-orders-were-shipped-because-a-failed-update-went-to-the-retry-topic-and-was-applied-after-the-cancellation) |
 | 129 | [Newest-orders page showed hours-old orders first and the partner sync skipped orders, because ids came from per-server blocks](problems/129-newest-orders-page-showed-hours-old-orders-first-and-the-sync-skipped-orders-because-ids-came-from-per-server-blocks) |
+| 130 | [Price changes took 16 minutes to reach shoppers although no cache kept prices longer than 10 minutes](problems/130-price-changes-took-16-minutes-to-reach-shoppers-although-no-cache-kept-prices-longer-than-10-minutes) |
 <!-- INDEX:END -->
 
 ## Run the tests
