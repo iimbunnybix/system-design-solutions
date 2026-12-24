@@ -61,6 +61,9 @@ class FixShuffleSharding(unittest.TestCase):
                 sharing_one += 1
         self.assertEqual(sharing_one, 442)
 
+    def test_possible_shards_for_a_large_fleet_is_computed_without_listing_them(self):
+        self.assertEqual(possible_shards(100, 5), 75_287_520)
+
     def test_shard_is_stable_for_a_tenant(self):
         workers = worker_names()
         self.assertEqual(shuffle_shard("tenant-42", workers), shuffle_shard("tenant-42", workers))

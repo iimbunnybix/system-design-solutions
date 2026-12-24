@@ -11,7 +11,7 @@ the same pair, 1 combination in 28, instead of every tenant losing service.
 from __future__ import annotations
 
 import hashlib
-import itertools
+import math
 import random
 
 WORKER_COUNT = 8
@@ -94,5 +94,9 @@ def share_of_tenants_down(fleet: Fleet, tenants: list[str], workers: list[str],
 
 def possible_shards(worker_count: int = WORKER_COUNT,
                     workers_per_tenant: int = WORKERS_PER_TENANT) -> int:
-    """How many distinct shards exist: worker_count choose workers_per_tenant."""
-    return len(list(itertools.combinations(range(worker_count), workers_per_tenant)))
+    """How many distinct shards exist: worker_count choose workers_per_tenant.
+
+    math.comb computes the count directly; listing every combination would
+    need gigabytes of memory for realistic fleets (100 choose 5 is 75 million).
+    """
+    return math.comb(worker_count, workers_per_tenant)
