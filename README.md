@@ -143,6 +143,7 @@ Every problem folder has the same structure:
 | 126 | [The most-read help articles became slow because storage tiering moved documents to cold storage by age instead of by last access](problems/126-the-most-read-help-articles-became-slow-because-storage-tiering-moved-documents-to-cold-storage-by-age-instead-of-by-last-access) |
 | 127 | [Product search returned nothing for twenty minutes every night because the reindex job rebuilt the live index in place](problems/127-product-search-returned-nothing-for-twenty-minutes-every-night-because-the-reindex-job-rebuilt-the-live-index-in-place) |
 | 128 | [Cancelled orders were shipped because a failed update went to the retry topic and was applied after the cancellation](problems/128-cancelled-orders-were-shipped-because-a-failed-update-went-to-the-retry-topic-and-was-applied-after-the-cancellation) |
+| 129 | [Newest-orders page showed hours-old orders first and the partner sync skipped orders, because ids came from per-server blocks](problems/129-newest-orders-page-showed-hours-old-orders-first-and-the-sync-skipped-orders-because-ids-came-from-per-server-blocks) |
 <!-- INDEX:END -->
 
 ## Run the tests
