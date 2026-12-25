@@ -146,6 +146,7 @@ Every problem folder has the same structure:
 | 129 | [Newest-orders page showed hours-old orders first and the partner sync skipped orders, because ids came from per-server blocks](problems/129-newest-orders-page-showed-hours-old-orders-first-and-the-sync-skipped-orders-because-ids-came-from-per-server-blocks) |
 | 130 | [Price changes took 16 minutes to reach shoppers although no cache kept prices longer than 10 minutes](problems/130-price-changes-took-16-minutes-to-reach-shoppers-although-no-cache-kept-prices-longer-than-10-minutes) |
 | 131 | [Login rate limit stopped working during the big sale because the shared cache evicted the attempt counters](problems/131-login-rate-limit-stopped-working-during-the-big-sale-because-the-shared-cache-evicted-the-attempt-counters) |
+| 132 | [Checkout failed for everyone while only the report endpoint was broken because one circuit breaker guarded the whole service](problems/132-checkout-failed-for-everyone-while-only-the-report-endpoint-was-broken-because-one-circuit-breaker-guarded-the-whole-service) |
 <!-- INDEX:END -->
 
 ## Run the tests
