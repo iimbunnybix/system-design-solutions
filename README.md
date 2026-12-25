@@ -145,6 +145,7 @@ Every problem folder has the same structure:
 | 128 | [Cancelled orders were shipped because a failed update went to the retry topic and was applied after the cancellation](problems/128-cancelled-orders-were-shipped-because-a-failed-update-went-to-the-retry-topic-and-was-applied-after-the-cancellation) |
 | 129 | [Newest-orders page showed hours-old orders first and the partner sync skipped orders, because ids came from per-server blocks](problems/129-newest-orders-page-showed-hours-old-orders-first-and-the-sync-skipped-orders-because-ids-came-from-per-server-blocks) |
 | 130 | [Price changes took 16 minutes to reach shoppers although no cache kept prices longer than 10 minutes](problems/130-price-changes-took-16-minutes-to-reach-shoppers-although-no-cache-kept-prices-longer-than-10-minutes) |
+| 131 | [Login rate limit stopped working during the big sale because the shared cache evicted the attempt counters](problems/131-login-rate-limit-stopped-working-during-the-big-sale-because-the-shared-cache-evicted-the-attempt-counters) |
 <!-- INDEX:END -->
 
 ## Run the tests
