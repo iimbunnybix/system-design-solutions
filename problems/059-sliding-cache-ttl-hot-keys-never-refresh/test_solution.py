@@ -1,6 +1,6 @@
 import unittest
 
-from solution import (MAX_AGE_SECONDS, BoundedAgeCache, FakeClock, NaiveSlidingCache,
+from solution import (MAX_AGE_SECONDS, SWEEP_EVERY_GETS, BoundedAgeCache, FakeClock, NaiveSlidingCache,
                       PriceDatabase, seconds_stale)
 
 PRODUCT = "sku-123"
@@ -81,6 +81,34 @@ class FixMaximumAge(unittest.TestCase):
             clock.advance(HOT_READ_INTERVAL)
         # 43,200 page views cost 288 database loads (one per 5 minutes).
         self.assertEqual(cache.loads, int(ONE_DAY / MAX_AGE_SECONDS))
+
+    def test_sweep_removes_idle_entries_from_memory(self):
+        clock = FakeClock()
+        database = PriceDatabase({f"p{index}": 1 for index in range(1000)})
+        cache = BoundedAgeCache(clock)
+        for index in range(1000):
+            cache.get(f"p{index}", database.load)
+        clock.advance(ONE_DAY)                      # nobody reads anything
+        removed = cache.evict_expired()
+        self.assertEqual(removed, 1000)
+        self.assertEqual(len(cache.entries), 0)
+
+    def test_sweep_keeps_entries_that_are_still_usable(self):
+        clock, database, cache = make_setup(BoundedAgeCache)
+        cache.get(PRODUCT, database.load)
+        clock.advance(MAX_AGE_SECONDS - 1)
+        self.assertEqual(cache.evict_expired(), 0)
+        self.assertIn(PRODUCT, cache.entries)
+
+    def test_gets_trigger_a_sweep_so_dead_keys_do_not_pile_up(self):
+        clock = FakeClock()
+        database = PriceDatabase({PRODUCT: OLD_PRICE, "old-sku": 5})
+        cache = BoundedAgeCache(clock)
+        cache.get("old-sku", database.load)
+        clock.advance(ONE_DAY)
+        for _ in range(SWEEP_EVERY_GETS):
+            cache.get(PRODUCT, database.load)
+        self.assertNotIn("old-sku", cache.entries)
 
 if __name__ == "__main__":
     unittest.main()

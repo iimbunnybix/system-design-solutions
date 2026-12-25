@@ -29,6 +29,8 @@ new price on its next read.
 
 - **Idle timeout** (sliding, 5 minutes) based on `last_read_at`: still evicts
   entries nobody reads, which was the reason for the sliding TTL.
+  `evict_expired()` deletes idle or too-old entries; `get` runs it every
+  1,000 reads, and a quiet service should also call it from a timer.
 - **Maximum age** (absolute, 5 minutes) based on `loaded_at`: set once when
   the value is loaded from the database and never moved by a read.
 

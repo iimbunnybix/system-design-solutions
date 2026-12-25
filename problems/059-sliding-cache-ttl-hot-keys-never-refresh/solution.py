@@ -15,6 +15,7 @@ from typing import Callable
 
 IDLE_TTL_SECONDS = 300.0      # evict an entry nobody has read for 5 minutes
 MAX_AGE_SECONDS = 300.0       # never serve a value loaded more than 5 minutes ago
+SWEEP_EVERY_GETS = 1000       # scan for expired entries once per this many reads
 
 Loader = Callable[[str], object]
 
@@ -73,9 +74,15 @@ class BoundedAgeCache(NaiveSlidingCache):
                  max_age_seconds: float = MAX_AGE_SECONDS) -> None:
         super().__init__(clock, idle_ttl_seconds)
         self.max_age_seconds = max_age_seconds
+        self.gets_since_sweep = 0
 
     def get(self, key: str, loader: Loader) -> object:
         """Serve from cache only while the entry is both recently read and young."""
+        # Expired entries are only replaced when their own key is read again,
+        # so keys nobody reads would stay in memory forever without a sweep.
+        self.gets_since_sweep += 1
+        if self.gets_since_sweep >= SWEEP_EVERY_GETS:
+            self.evict_expired()
         now = self.clock.time()
         entry = self.entries.get(key)
         if entry is not None and self._is_usable(entry, now):
@@ -89,6 +96,22 @@ class BoundedAgeCache(NaiveSlidingCache):
         # Age is measured from the load, which no read can move, so staleness
         # is bounded by max_age no matter how hot the key is.
         return idle_for < self.ttl_seconds and age < self.max_age_seconds
+
+    def evict_expired(self) -> int:
+        """Delete every entry that is idle or too old; return how many were removed.
+
+        get() calls this every SWEEP_EVERY_GETS reads; a quiet service should
+        also call it from a timer, since no reads means no automatic sweep.
+        """
+        self.gets_since_sweep = 0
+        now = self.clock.time()
+        expired_keys = []
+        for key, entry in self.entries.items():
+            if not self._is_usable(entry, now):
+                expired_keys.append(key)
+        for key in expired_keys:
+            del self.entries[key]
+        return len(expired_keys)
 
 
 class PriceDatabase:
