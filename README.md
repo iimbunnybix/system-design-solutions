@@ -147,6 +147,7 @@ Every problem folder has the same structure:
 | 130 | [Price changes took 16 minutes to reach shoppers although no cache kept prices longer than 10 minutes](problems/130-price-changes-took-16-minutes-to-reach-shoppers-although-no-cache-kept-prices-longer-than-10-minutes) |
 | 131 | [Login rate limit stopped working during the big sale because the shared cache evicted the attempt counters](problems/131-login-rate-limit-stopped-working-during-the-big-sale-because-the-shared-cache-evicted-the-attempt-counters) |
 | 132 | [Checkout failed for everyone while only the report endpoint was broken because one circuit breaker guarded the whole service](problems/132-checkout-failed-for-everyone-while-only-the-report-endpoint-was-broken-because-one-circuit-breaker-guarded-the-whole-service) |
+| 133 | [Cache hit rate collapsed after the new collection launched, because LFU counts from last season never decayed](problems/133-cache-hit-rate-collapsed-after-the-new-collection-launched-because-lfu-counts-from-last-season-never-decayed) |
 <!-- INDEX:END -->
 
 ## Run the tests
