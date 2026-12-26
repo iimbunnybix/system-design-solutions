@@ -148,6 +148,7 @@ Every problem folder has the same structure:
 | 131 | [Login rate limit stopped working during the big sale because the shared cache evicted the attempt counters](problems/131-login-rate-limit-stopped-working-during-the-big-sale-because-the-shared-cache-evicted-the-attempt-counters) |
 | 132 | [Checkout failed for everyone while only the report endpoint was broken because one circuit breaker guarded the whole service](problems/132-checkout-failed-for-everyone-while-only-the-report-endpoint-was-broken-because-one-circuit-breaker-guarded-the-whole-service) |
 | 133 | [Cache hit rate collapsed after the new collection launched, because LFU counts from last season never decayed](problems/133-cache-hit-rate-collapsed-after-the-new-collection-launched-because-lfu-counts-from-last-season-never-decayed) |
+| 134 | [Abuse filter blocked thousands of normal API clients, because its count-min sketch was sized for a hundredth of today's traffic](problems/134-abuse-filter-blocked-thousands-of-normal-api-clients-because-its-count-min-sketch-was-sized-for-a-hundredth-of-todays-traffic) |
 <!-- INDEX:END -->
 
 ## Run the tests
