@@ -70,6 +70,16 @@ class FixCausalDelivery(unittest.TestCase):
         self.assertEqual(us.apply_order, ["q1"])
         self.assertEqual(us.pending, [])
 
+    def test_duplicate_of_a_still_pending_write_does_not_stay_pending(self):
+        regions = make_regions()
+        question, answer = question_and_answer(regions)
+        apac = regions["apac"]
+        apac.receive(answer)
+        apac.receive(answer)
+        apac.receive(question)
+        self.assertEqual(apac.apply_order, ["q1", "a1"])
+        self.assertEqual(apac.pending, [])
+
     def test_unrelated_writes_apply_in_arrival_order(self):
         regions = make_regions()
         eu_post = regions["eu"].local_write("e1", "from eu")

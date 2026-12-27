@@ -62,6 +62,17 @@ class Replica:
         """A duplicate delivery of something we already have."""
         return self.applied[write.origin] >= write.vector[write.origin]
 
+    def is_already_pending(self, write: Write) -> bool:
+        """A retried delivery of a write that is still waiting in the buffer.
+
+        A write is identified by its origin region and its sequence number there.
+        """
+        for waiting in self.pending:
+            same_origin = waiting.origin == write.origin
+            if same_origin and waiting.vector[waiting.origin] == write.vector[write.origin]:
+                return True
+        return False
+
     def is_deliverable(self, write: Write) -> bool:
         """True when everything this write depends on has been applied here.
 
@@ -78,7 +89,10 @@ class Replica:
 
     def receive(self, write: Write) -> None:
         """Causal replication: buffer the write, then apply whatever is ready."""
-        if self.already_applied(write):
+        # Drop duplicates both of applied writes and of buffered ones: a second
+        # buffered copy would never become deliverable and would sit in
+        # pending forever, looking like a stuck replication backlog.
+        if self.already_applied(write) or self.is_already_pending(write):
             return
         self.pending.append(write)
         self._apply_ready_writes()

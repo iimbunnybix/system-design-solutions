@@ -36,7 +36,8 @@ not show me before comment q1".
 In the test, APAC receives the answer first: it waits in `pending`, is not
 visible, and is applied right after the question arrives, so no orphan is
 visible at any moment. Gaps in one region's sequence are waited for,
-duplicates are dropped, and unrelated writes are applied in arrival order.
+duplicates are dropped (including a retry of a write that is still waiting
+in `pending`, which would otherwise stay there forever), and unrelated writes are applied in arrival order.
 
 ## Trade-offs
 - The vector has one entry per region (or per writer). That is cheap for a
