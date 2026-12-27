@@ -149,6 +149,7 @@ Every problem folder has the same structure:
 | 132 | [Checkout failed for everyone while only the report endpoint was broken because one circuit breaker guarded the whole service](problems/132-checkout-failed-for-everyone-while-only-the-report-endpoint-was-broken-because-one-circuit-breaker-guarded-the-whole-service) |
 | 133 | [Cache hit rate collapsed after the new collection launched, because LFU counts from last season never decayed](problems/133-cache-hit-rate-collapsed-after-the-new-collection-launched-because-lfu-counts-from-last-season-never-decayed) |
 | 134 | [Abuse filter blocked thousands of normal API clients, because its count-min sketch was sized for a hundredth of today's traffic](problems/134-abuse-filter-blocked-thousands-of-normal-api-clients-because-its-count-min-sketch-was-sized-for-a-hundredth-of-todays-traffic) |
+| 135 | [Order inserts slowed down as the table grew, because random UUID keys sent every insert to a different index page](problems/135-order-inserts-slowed-down-as-the-table-grew-because-random-uuid-keys-sent-every-insert-to-a-different-index-page) |
 <!-- INDEX:END -->
 
 ## Run the tests
