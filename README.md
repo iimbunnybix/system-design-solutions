@@ -152,6 +152,7 @@ Every problem folder has the same structure:
 | 135 | [Order inserts slowed down as the table grew, because random UUID keys sent every insert to a different index page](problems/135-order-inserts-slowed-down-as-the-table-grew-because-random-uuid-keys-sent-every-insert-to-a-different-index-page) |
 | 136 | [Product prices reverted to old values, because a retried producer batch landed after the batch sent behind it](problems/136-product-prices-reverted-to-old-values-because-a-retried-producer-batch-landed-after-the-batch-sent-behind-it) |
 | 137 | [Support agent's notes vanished when two regions edited the same ticket, because last-write-wins cannot tell concurrent edits from updates](problems/137-support-agents-notes-vanished-when-two-regions-edited-the-same-ticket-because-last-write-wins-cannot-tell-concurrent-edits-from-updates) |
+| 138 | [Checkout API answered almost nothing in time during a traffic spike, because its unbounded FIFO queue served requests clients had abandoned](problems/138-checkout-api-answered-almost-nothing-in-time-during-a-traffic-spike-because-its-unbounded-fifo-queue-served-requests-clients-had-abandoned) |
 <!-- INDEX:END -->
 
 ## Run the tests
