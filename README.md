@@ -151,6 +151,7 @@ Every problem folder has the same structure:
 | 134 | [Abuse filter blocked thousands of normal API clients, because its count-min sketch was sized for a hundredth of today's traffic](problems/134-abuse-filter-blocked-thousands-of-normal-api-clients-because-its-count-min-sketch-was-sized-for-a-hundredth-of-todays-traffic) |
 | 135 | [Order inserts slowed down as the table grew, because random UUID keys sent every insert to a different index page](problems/135-order-inserts-slowed-down-as-the-table-grew-because-random-uuid-keys-sent-every-insert-to-a-different-index-page) |
 | 136 | [Product prices reverted to old values, because a retried producer batch landed after the batch sent behind it](problems/136-product-prices-reverted-to-old-values-because-a-retried-producer-batch-landed-after-the-batch-sent-behind-it) |
+| 137 | [Support agent's notes vanished when two regions edited the same ticket, because last-write-wins cannot tell concurrent edits from updates](problems/137-support-agents-notes-vanished-when-two-regions-edited-the-same-ticket-because-last-write-wins-cannot-tell-concurrent-edits-from-updates) |
 <!-- INDEX:END -->
 
 ## Run the tests
