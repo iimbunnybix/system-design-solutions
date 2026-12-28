@@ -40,8 +40,8 @@ and normal traffic is never rejected.
 
 ## Trade-offs
 - The server needs to know the client's deadline. A fixed timeout works for one known
-  client; otherwise propagate the deadline in a header (see problem 008, deadline
-  propagation) and check it at every hop.
+  client; otherwise propagate the deadline in a header (see backend-api-solutions problem 008,
+  deadline propagation) and check it at every hop.
 - Rejected users still need a good experience: retries with backoff and jitter, a
   "high demand, retrying" message, or a waiting room for planned sales.
 - Under sustained overload some systems serve the newest requests first (adaptive LIFO)
