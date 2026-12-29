@@ -154,6 +154,7 @@ Every problem folder has the same structure:
 | 137 | [Support agent's notes vanished when two regions edited the same ticket, because last-write-wins cannot tell concurrent edits from updates](problems/137-support-agents-notes-vanished-when-two-regions-edited-the-same-ticket-because-last-write-wins-cannot-tell-concurrent-edits-from-updates) |
 | 138 | [Checkout API answered almost nothing in time during a traffic spike, because its unbounded FIFO queue served requests clients had abandoned](problems/138-checkout-api-answered-almost-nothing-in-time-during-a-traffic-spike-because-its-unbounded-fifo-queue-served-requests-clients-had-abandoned) |
 | 139 | [Replacing one failed cache node caused twice the cache misses, because the new host got new ring positions from its new name](problems/139-replacing-a-failed-cache-node-caused-twice-the-cache-misses-because-the-new-host-got-new-ring-positions-from-its-new-name) |
+| 140 | [One shard ran out of disk while the cluster was a third empty, because tenants were placed by hash and could not be moved](problems/140-one-shard-ran-out-of-disk-while-the-cluster-was-a-third-empty-because-tenants-were-placed-by-hash-and-could-not-be-moved) |
 <!-- INDEX:END -->
 
 ## Run the tests
