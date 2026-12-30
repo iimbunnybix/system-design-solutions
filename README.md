@@ -155,6 +155,7 @@ Every problem folder has the same structure:
 | 138 | [Checkout API answered almost nothing in time during a traffic spike, because its unbounded FIFO queue served requests clients had abandoned](problems/138-checkout-api-answered-almost-nothing-in-time-during-a-traffic-spike-because-its-unbounded-fifo-queue-served-requests-clients-had-abandoned) |
 | 139 | [Replacing one failed cache node caused twice the cache misses, because the new host got new ring positions from its new name](problems/139-replacing-a-failed-cache-node-caused-twice-the-cache-misses-because-the-new-host-got-new-ring-positions-from-its-new-name) |
 | 140 | [One shard ran out of disk while the cluster was a third empty, because tenants were placed by hash and could not be moved](problems/140-one-shard-ran-out-of-disk-while-the-cluster-was-a-third-empty-because-tenants-were-placed-by-hash-and-could-not-be-moved) |
+| 141 | [Customers' new orders "disappeared" for minutes during a bulk catalog import, because the importer wrote faster than the replicas could replay](problems/141-users-saw-orders-missing-for-minutes-after-a-bulk-import-because-the-importer-outran-replica-replay) |
 <!-- INDEX:END -->
 
 ## Run the tests
