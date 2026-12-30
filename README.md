@@ -156,6 +156,7 @@ Every problem folder has the same structure:
 | 139 | [Replacing one failed cache node caused twice the cache misses, because the new host got new ring positions from its new name](problems/139-replacing-a-failed-cache-node-caused-twice-the-cache-misses-because-the-new-host-got-new-ring-positions-from-its-new-name) |
 | 140 | [One shard ran out of disk while the cluster was a third empty, because tenants were placed by hash and could not be moved](problems/140-one-shard-ran-out-of-disk-while-the-cluster-was-a-third-empty-because-tenants-were-placed-by-hash-and-could-not-be-moved) |
 | 141 | [Customers' new orders "disappeared" for minutes during a bulk catalog import, because the importer wrote faster than the replicas could replay](problems/141-users-saw-orders-missing-for-minutes-after-a-bulk-import-because-the-importer-outran-replica-replay) |
+| 142 | [Every request timed out while the database was merely slower, because a fixed concurrency limit let too many requests wait](problems/142-every-request-timed-out-when-the-database-slowed-because-a-fixed-concurrency-limit-let-too-many-requests-wait) |
 <!-- INDEX:END -->
 
 ## Run the tests
