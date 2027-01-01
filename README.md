@@ -159,6 +159,7 @@ Every problem folder has the same structure:
 | 142 | [Every request timed out while the database was merely slower, because a fixed concurrency limit let too many requests wait](problems/142-every-request-timed-out-when-the-database-slowed-because-a-fixed-concurrency-limit-let-too-many-requests-wait) |
 | 143 | [An acknowledged write was lost when one replica died, because the coordinator counted a retried ack from the same replica twice](problems/143-an-acknowledged-write-was-lost-when-one-replica-died-because-the-coordinator-counted-a-retried-ack-from-the-same-replica-twice) |
 | 144 | [Healthy storage nodes were declared dead during re-replication, because their heartbeats queued behind 64 MB chunks on the same connection](problems/144-healthy-storage-nodes-were-declared-dead-during-re-replication-because-their-heartbeats-queued-behind-64-mb-chunks-on-the-same-connection) |
+| 145 | [EU customers' data was written to the US region whenever they travelled, because requests were routed by IP geolocation](problems/145-eu-customers-data-was-written-to-the-us-region-whenever-they-travelled-because-requests-were-routed-by-ip-geolocation) |
 <!-- INDEX:END -->
 
 ## Run the tests
