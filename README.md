@@ -162,6 +162,7 @@ Every problem folder has the same structure:
 | 145 | [EU customers' data was written to the US region whenever they travelled, because requests were routed by IP geolocation](problems/145-eu-customers-data-was-written-to-the-us-region-whenever-they-travelled-because-requests-were-routed-by-ip-geolocation) |
 | 146 | [An accidental DELETE was copied to every replica within seconds, and there was nothing to restore from](problems/146-an-accidental-delete-was-copied-to-every-replica-within-seconds-and-there-was-nothing-to-restore-from) |
 | 147 | [In-app notifications went missing after every subscriber crash, because it acknowledged messages before processing them](problems/147-in-app-notifications-went-missing-after-every-subscriber-crash-because-it-acknowledged-messages-before-processing-them) |
+| 148 | [Clients kept calling crashed instances for hours, because service discovery only removed instances that shut down cleanly](problems/148-clients-kept-calling-crashed-instances-for-hours-because-service-discovery-only-removed-instances-that-shut-down-cleanly) |
 <!-- INDEX:END -->
 
 ## Run the tests
